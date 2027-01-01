@@ -1,0 +1,10 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+0x8010   # INIT
+0x9266   # el gancho de la interrupcion: la musica
+0x9134   # del motor de sonido, sin usar
+0x915E   # igual
+0x91D5   # igual
+0x9211   # igual
+0x9262   # igual
+0x952C   # igual
+0x9539   # igual

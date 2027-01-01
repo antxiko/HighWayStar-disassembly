@@ -1,0 +1,1143 @@
+# Notas de High Way Star. L nombre, C comentario, B cabecera, D datos, F anchura
+D 0x8000 0x8010 cabecera "AB" y la direccion de INIT, 0x8010
+D 0x80E8 0x80F0 registros_del_video Los ocho registros
+D 0x822B 0x826B letreros_de_la_presentacion "HIGH WAY", "STAR", "WAY LIMIT PRESENTS", "1983 COPYRIGHT", "BY", "Y.ITAKURA" y "R.TOKUDA"
+D 0x82CE 0x838E panel_de_la_derecha 24 filas de 8: HI-SCORE, SCORE, FUEL, MAP, CAR y las banderas
+D 0x83C6 0x83D0 donde_empieza_cada_reparto Cinco, contados desde el primero
+D 0x84CD 0x84E0 sitios_del_principio Los tres perseguidores y el coche
+D 0x84E0 0x84EA letreros_round_y_start "ROUND" y "START"
+D 0x8E38 0x8E48 caracteres_del_choque Cuatro por cuatro
+D 0x8E57 0x8E60 letrero_game_over "GAME OVER"
+D 0x954C 0x9564 notas Las doce de la octava mas grave
+D 0x9564 0x95CF musica_de_empezar_a Voz A
+D 0x95CF 0x95F2 musica_de_empezar_b Voz B
+D 0x95F2 0x960E musica_de_empezar_c Voz C
+D 0x960E 0x967F musica_de_la_presentacion_a Voz A
+D 0x967F 0x96AE musica_de_la_presentacion_b Voz B
+D 0x96AE 0x96DE musica_de_la_presentacion_c Voz C
+D 0x96DE 0x96E9 ruido_de_bolsa Al coger una bolsa o una bandera
+D 0x96E9 0x96FB ruido_de_choque Al estrellarse
+D 0x96FB 0x9703 ruido_de_repostar Mientras echa gasolina, y al contarla al final
+D 0x9703 0x9CD3 dibujos_de_los_caracteres 186: calles, campo, casas, letras y el panel
+D 0x9CD3 0x9FA3 colores_de_los_primeros Los de los 90 primeros
+D 0x9FA3 0xA163 colores_de_los_ultimos Los de los 56 ultimos
+D 0xA163 0xA3A3 dibujos_de_los_sprites 18 sprites de 16x16: el coche, los perseguidores y los puntos del plano
+D 0xA3A3 0xA4CA cinco_repartos Doce cosas de cuatro bytes, que bandera toca y las cinco banderas
+D 0xA4CA 0xBFCA la_ciudad 72 filas de 96 caracteres, sin apretar
+D 0xBFCA 0xC000 relleno Ceros y FFh
+B 0x8010 ===== EL JUEGO, DE PRINCIPIO A FIN =====
+L 0x8010 inicio
+L 0x8019 vuelta_del_juego Una espera, y a quien le toque
+C 0x8019 la espera de cada vuelta
+L 0x801C espera_de_la_vuelta
+C 0x8021 lo que falta para que se mueva el jugador
+C 0x8025 lo que falta para que se mueva el jugador
+C 0x802A el coche, cada 16 vueltas
+C 0x802C lo que falta para que se mueva el jugador
+C 0x802F el coche: su columna en el mapa
+C 0x8033 el coche: su fila en el mapa
+C 0x8037 hacia donde va el coche: 0, arriba; 1, derecha; 2, abajo; 3, izquierda; FFh, parado
+C 0x803A de la columna B, fila C: arriba, abajo y a los lados, segun los caracteres del mapa
+C 0x803D Dentro de un tunel no se puede girar
+C 0x8040 Las dos gasolineras estan en (8, 25) y (86, 25)
+C 0x8043 Si un perseguidor esta en su sitio y los dos van por arriba, o los dos por el tunel; o si no queda gasolina
+C 0x8046 en el plano, a la mitad de tamano
+C 0x8049 24 filas de 24 caracteres, directas del mapa
+C 0x804C Las pinta si se ven; si el coche toca una, mil puntos; si es una calavera, se estrella
+C 0x804F Solo hay una cada vez; el punto blanco del plano dice donde
+C 0x8054 si cae dentro de la ventana
+C 0x8059 si cae dentro de la ventana
+C 0x805E si cae dentro de la ventana
+C 0x8061 El record, los puntos y la aguja de la gasolina
+L 0x8064 primer_perseguidor
+C 0x8064 lo que falta para que se mueva el primer perseguidor
+C 0x8068 lo que falta para que se mueva el primer perseguidor
+C 0x806D cada 22
+C 0x806F lo que falta para que se mueva el primer perseguidor
+C 0x8072 el primer perseguidor: columna, fila, direccion, color y lo que le queda de tunel
+C 0x8076 el primer perseguidor: columna, fila, direccion, color y lo que le queda de tunel
+C 0x807A el primer perseguidor: columna, fila, direccion, color y lo que le queda de tunel
+C 0x807D de la columna B, fila C: arriba, abajo y a los lados, segun los caracteres del mapa
+C 0x8080 el primero
+C 0x8082 A, cual
+C 0x8085 Si un perseguidor esta en su sitio y los dos van por arriba, o los dos por el tunel; o si no queda gasolina
+L 0x8088 segundo_perseguidor
+C 0x8088 lo que falta para que se mueva el segundo
+C 0x808C lo que falta para que se mueva el segundo
+C 0x8091 cada 24
+C 0x8093 lo que falta para que se mueva el segundo
+C 0x8096 el segundo perseguidor: lo mismo
+C 0x809A el segundo perseguidor: lo mismo
+C 0x809E el segundo perseguidor: lo mismo
+C 0x80A1 de la columna B, fila C: arriba, abajo y a los lados, segun los caracteres del mapa
+C 0x80A4 el segundo
+C 0x80A6 A, cual
+C 0x80A9 Si un perseguidor esta en su sitio y los dos van por arriba, o los dos por el tunel; o si no queda gasolina
+L 0x80AC tercer_perseguidor
+C 0x80AC lo que falta para que se mueva el tercero
+C 0x80B0 lo que falta para que se mueva el tercero
+C 0x80B5 cada 20
+C 0x80B7 lo que falta para que se mueva el tercero
+C 0x80BA el tercer perseguidor: lo mismo
+C 0x80BE el tercer perseguidor: lo mismo
+C 0x80C2 el tercer perseguidor: lo mismo
+C 0x80C5 de la columna B, fila C: arriba, abajo y a los lados, segun los caracteres del mapa
+C 0x80C8 el tercero
+C 0x80CA A, cual
+C 0x80CD Si un perseguidor esta en su sitio y los dos van por arriba, o los dos por el tunel; o si no queda gasolina
+L 0x80D0 otra_vuelta
+C 0x80D0 Una espera, y a quien le toque
+L 0x80D3 pone_la_pantalla
+C 0x80D3 con el bit 7, el valor va a un registro
+C 0x80D5 registros del video
+L 0x80D8 otro_registro
+C 0x80E3 ¿los ocho?
+L 0x80F0 carga_los_dibujos
+C 0x80F0 dibujos de los caracteres
+C 0x80F3 los tres tercios, iguales
+C 0x80F6 256 caracteres, aunque hay 186: los demas son colores tomados por dibujos
+C 0x80FC dibujos de los caracteres
+C 0x8108 dibujos de los caracteres
+C 0x8114 colores de los primeros
+C 0x8117 y sus colores
+C 0x811A 90 caracteres
+C 0x8120 colores de los primeros
+C 0x812C colores de los primeros
+C 0x8138 los colores de los caracteres, tercio 1
+C 0x813E los colores de los caracteres, tercio 2
+C 0x8144 los colores de los caracteres, tercio 3
+C 0x814A colores de los ultimos
+C 0x8150 125, aunque hay 56
+C 0x8156 colores de los ultimos
+C 0x8162 colores de los ultimos
+L 0x8171 colores_de_las_letras
+C 0x8171 40 caracteres
+L 0x8174 otro_color
+C 0x8174 gris sobre negro
+L 0x8180 carga_los_sprites
+C 0x818C el dibujo del sprite 0
+C 0x8192 un cuadro negro
+C 0x8197 Engancha la interrupcion y calla el PSG
+L 0x819B presentacion
+C 0x819B los 32 sprites
+C 0x819D el dibujo del sprite 24
+L 0x81A0 quita_los_sprites
+C 0x81A8 musica de la presentacion a
+C 0x81AB musica de la presentacion b
+C 0x81AE musica de la presentacion c
+C 0x81B1 HL, DE y BC, las tres partituras
+C 0x81B4 "HIGH WAY", "STAR", "WAY LIMIT PRESENTS", "1983 COPYRIGHT", "BY", "Y.ITAKURA" y "R.TOKUDA"
+C 0x81B7 el dibujo del sprite 6
+C 0x81BA "HIGH WAY"
+C 0x81BC letra a letra, con un hueco en medio
+C 0x81BF el dibujo del sprite 8
+C 0x81C2 "STAR"
+C 0x81C4 letra a letra, con un hueco en medio
+C 0x81C7 el dibujo del sprite 13
+C 0x81CA "WAY LIMIT PRESENTS"
+C 0x81CC letra a letra
+C 0x81CF el dibujo del sprite 17
+C 0x81D2 "1983 COPYRIGHT"
+C 0x81D4 letra a letra
+C 0x81D7 el dibujo del sprite 19
+C 0x81DA "BY"
+C 0x81DC letra a letra
+C 0x81DF el dibujo del sprite 21
+C 0x81E2 "Y.ITAKURA"
+C 0x81E4 letra a letra
+C 0x81E7 el dibujo del sprite 23
+C 0x81EA "R.TOKUDA"
+C 0x81EC letra a letra
+L 0x81EF espera_el_boton
+L 0x8203 calla_y_empieza
+L 0x8207 escribe_separado letra a letra, con un hueco en medio
+C 0x820F un hueco entre letra y letra
+L 0x8214 escribe_seguido letra a letra
+L 0x8220 espera_entre_letras
+C 0x8221 los colores de los caracteres, tercio 1
+L 0x8224 otra_espera
+C 0x8226 8.192 vueltas por letra
+L 0x826B partida_nueva
+C 0x826B lo que falta para que se mueva el jugador
+C 0x826E 4.096 bytes de variables a cero
+L 0x8271 borra_otra
+C 0x8273 lo que falta para que se mueva el jugador
+C 0x827E el record
+C 0x8281 los puntos
+C 0x8284 1000 de gasolina
+C 0x8287 la gasolina
+C 0x828A el dibujo del sprite 0
+C 0x8290 todo en blanco
+C 0x8295 las ocho columnas de la derecha
+C 0x829A panel de la derecha
+L 0x829D otra_fila_del_panel
+L 0x82A0 otro_caracter_del_panel
+C 0x82AB a la fila de abajo
+C 0x82AF el punto del coche en el plano
+C 0x82B1 el dibujo del sprite 26
+C 0x82BD y el de la bandera
+C 0x82BF el dibujo del sprite 26
+L 0x838E con_tres_coches
+C 0x838E la espera del principio
+C 0x8391 la espera de cada vuelta
+C 0x8397 los puntos
+C 0x839A tres coches
+C 0x839D los coches que quedan
+C 0x83A2 el reparto de la ronda, de 0 a 4
+C 0x83A5 la ronda
+L 0x83A8 otra_ronda
+C 0x83A8 el reparto de la ronda, de 0 a 4
+C 0x83AB dos bytes por reparto
+C 0x83AD donde empieza cada reparto
+C 0x83B3 de la tabla de donde empieza
+C 0x83BA y el reparto
+C 0x83BB las bolsas y las calaveras: doce, de cuatro bytes: si esta, columna, fila y clase
+C 0x83BE 60 bytes
+C 0x83C3 Los cuatro coches, en su sitio, y el deposito lleno
+L 0x83D0 coloca_a_todos Los cuatro coches, en su sitio, y el deposito lleno
+C 0x83D3 la gasolina
+C 0x83D8 lo que le queda al coche de tunel
+C 0x83DB sitios del principio
+C 0x83E0 el primer perseguidor: columna, fila, direccion, color y lo que le queda de tunel
+C 0x83E5 el primer perseguidor: columna, fila, direccion, color y lo que le queda de tunel
+C 0x83EA el primer perseguidor: columna, fila, direccion, color y lo que le queda de tunel
+C 0x83EF el primer perseguidor: columna, fila, direccion, color y lo que le queda de tunel
+C 0x83F4 el segundo perseguidor: lo mismo
+C 0x83F9 el segundo perseguidor: lo mismo
+C 0x83FE el segundo perseguidor: lo mismo
+C 0x8403 el segundo perseguidor: lo mismo
+C 0x8408 el tercer perseguidor: lo mismo
+C 0x840D el tercer perseguidor: lo mismo
+C 0x8412 el tercer perseguidor: lo mismo
+C 0x8417 el tercer perseguidor: lo mismo
+C 0x841C la primera columna del mapa que se ve
+C 0x8421 la primera fila del mapa que se ve
+C 0x8426 el coche: su columna en el mapa
+C 0x842B el coche: su fila en el mapa
+C 0x8430 el color del coche: 6, rojo; 0, va por debajo de un puente
+C 0x8435 hacia donde va el coche: 0, arriba; 1, derecha; 2, abajo; 3, izquierda; FFh, parado
+C 0x843A lo que hay arriba: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x843D lo que hay a la derecha: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x8440 lo que hay abajo: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x8443 lo que hay a la izquierda: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x8449 espera_un_poco
+C 0x844F los coches que quedan
+C 0x8454 el caracter "0"
+C 0x8456 el dibujo del sprite 21
+C 0x845C la ronda
+C 0x8461 el dibujo del sprite 22
+C 0x8464 32 bytes
+L 0x8467 otra_banderita La ronda, en banderas
+C 0x8467 la banderita
+C 0x846C y su palo
+C 0x8477 el dibujo del sprite 0
+L 0x847F borra_la_ventana
+C 0x8480 24 por 24
+L 0x8482 borra_otro_caracter
+C 0x8491 "ROUND" y "START"
+C 0x84A6 la ronda
+C 0x84AA la cifra de la ronda
+C 0x84AC el dibujo del sprite 6
+L 0x84B5 espera_a_arrancar
+L 0x84B8 espera_dentro
+C 0x84BE musica de empezar a
+C 0x84C1 musica de empezar b
+C 0x84C4 musica de empezar c
+C 0x84C7 HL, DE y BC, las tres partituras
+B 0x84EA ===== EL COCHE =====
+L 0x84EA elige_direccion Dentro de un tunel no se puede girar
+C 0x84EA hacia donde va el coche: 0, arriba; 1, derecha; 2, abajo; 3, izquierda; FFh, parado
+C 0x84EE el color del coche: 6, rojo; 0, va por debajo de un puente
+C 0x84F1 ¿se le ve?
+C 0x84F3 Cursores o la palanca del puerto 1
+C 0x84F5 lo que le queda al coche de tunel
+C 0x84F9 lo que le queda al coche de tunel
+C 0x84FF el color del coche: 6, rojo; 0, va por debajo de un puente
+L 0x8503 lee_los_mandos Cursores o la palanca del puerto 1
+L 0x8511 segun_la_palanca
+C 0x8511 la palanca
+L 0x852B quiere_subir
+C 0x852B lo que hay arriba: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x8532 quiere_ir_a_la_derecha
+C 0x8532 lo que hay a la derecha: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x8539 quiere_bajar
+C 0x8539 lo que hay abajo: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x8540 quiere_ir_a_la_izquierda
+C 0x8540 lo que hay a la izquierda: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x8545 puede_por_ahi
+C 0x8545 ¿calle?
+C 0x8549 ¿un tunel?
+L 0x854D sigue_como_iba
+C 0x854D hacia donde va el coche: 0, arriba; 1, derecha; 2, abajo; 3, izquierda; FFh, parado
+C 0x8550 ¿parado?
+L 0x8555 gira
+L 0x8556 mira_si_cabe
+C 0x8563 lo que hay a la izquierda: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x8568 cabe_abajo
+C 0x8569 lo que hay abajo: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x856E cabe_a_la_derecha
+C 0x856F lo que hay a la derecha: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x8574 cabe_arriba
+C 0x8575 lo que hay arriba: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x8578 segun_lo_que_haya
+C 0x8578 ¿calle?
+C 0x857C ¿un tunel?
+L 0x8583 apunta_la_direccion
+C 0x8583 hacia donde va el coche: 0, arriba; 1, derecha; 2, abajo; 3, izquierda; FFh, parado
+C 0x8587 Llama a la BIOS; no hace nada que se note
+C 0x858B hacia donde va el coche: 0, arriba; 1, derecha; 2, abajo; 3, izquierda; FFh, parado
+L 0x858F se_mete_en_el_tunel
+C 0x858F no se le ve
+C 0x8591 el color del coche: 6, rojo; 0, va por debajo de un puente
+C 0x8594 cinco pasos por debajo
+C 0x8596 lo que le queda al coche de tunel
+L 0x859B se_para
+C 0x859D hacia donde va el coche: 0, arriba; 1, derecha; 2, abajo; 3, izquierda; FFh, parado
+L 0x85A1 llama_mal_a_la_BIOS Salta a 003Dh, en mitad de la entrada INITIO: acaba en INIFNK, que deja las teclas de funcion como de fabrica
+C 0x85A3 queria ser 003Eh, o 003Bh
+L 0x85A9 reposta_o_gasta Las dos gasolineras estan en (8, 25) y (86, 25)
+C 0x85A9 el coche: su columna en el mapa
+C 0x85B0 el coche: su fila en el mapa
+L 0x85B7 echa_gasolina
+C 0x85B7 diez por paso
+C 0x85BA la gasolina
+C 0x85BE hasta 1.280
+C 0x85C4 la gasolina
+C 0x85C7 ruido de repostar
+C 0x85CA la pila de la voz B de la musica
+C 0x85CE la pila de la voz B de la musica
+C 0x85D3 A, que voces; HL, DE y BC, donde estan sus datos
+L 0x85D9 mira_la_otra_gasolinera
+C 0x85D9 el coche: su columna en el mapa
+C 0x85DE Dos por paso, tambien parado
+C 0x85E0 el coche: su fila en el mapa
+C 0x85E5 Dos por paso, tambien parado
+L 0x85EA gasta Dos por paso, tambien parado
+C 0x85EA la gasolina
+C 0x85EF la gasolina
+L 0x85F2 mueve_el_coche
+C 0x85F2 hacia donde va el coche: 0, arriba; 1, derecha; 2, abajo; 3, izquierda; FFh, parado
+C 0x85F5 ¿arriba?
+C 0x85F9 ¿a la derecha?
+C 0x85FD ¿abajo?
+C 0x8601 ¿a la izquierda?
+L 0x8606 un_paso_arriba
+C 0x8606 el coche: su fila en el mapa
+C 0x8609 el coche: su fila en el mapa
+C 0x860A El coche, en el centro, menos en los bordes de la ciudad
+L 0x860C un_paso_a_la_derecha
+C 0x860C el coche: su columna en el mapa
+C 0x860F el coche: su columna en el mapa
+C 0x8610 El coche, en el centro, menos en los bordes de la ciudad
+L 0x8612 un_paso_abajo
+C 0x8612 el coche: su fila en el mapa
+C 0x8615 el coche: su fila en el mapa
+C 0x8616 El coche, en el centro, menos en los bordes de la ciudad
+L 0x8618 un_paso_a_la_izquierda
+C 0x8618 el coche: su columna en el mapa
+C 0x861B el coche: su columna en el mapa
+L 0x861C corre_la_ventana El coche, en el centro, menos en los bordes de la ciudad
+C 0x861C el coche: su columna en el mapa
+C 0x861F media ventana
+C 0x8621 la primera columna del mapa que se ve
+C 0x8624 el coche: su fila en el mapa
+C 0x8629 la primera fila del mapa que se ve
+C 0x862C el coche: su columna en el mapa
+C 0x8635 la primera columna del mapa que se ve
+L 0x863B tope_de_la_derecha
+C 0x863F 72: lo mas a la derecha que llega
+C 0x8641 la primera columna del mapa que se ve
+L 0x8644 corre_las_filas
+C 0x8644 el coche: su fila en el mapa
+C 0x864D la primera fila del mapa que se ve
+C 0x8650 Cada paso, diez puntos, aunque no se mueva
+L 0x8653 tope_de_abajo
+C 0x8655 Cada paso, diez puntos, aunque no se mueva
+C 0x8657 48: lo mas abajo
+C 0x8659 la primera fila del mapa que se ve
+L 0x865C suma_el_paso Cada paso, diez puntos; parado, ninguno
+C 0x865C los puntos
+C 0x8660 los puntos
+C 0x8663 el record
+C 0x8667 compara HL con DE
+C 0x866D el record
+L 0x8670 pinta_el_coche
+C 0x8670 hacia donde va el coche: 0, arriba; 1, derecha; 2, abajo; 3, izquierda; FFh, parado
+C 0x8673 cuatro caracteres por dibujo
+C 0x8677 el dibujo del sprite 24
+C 0x8682 el color del coche: 6, rojo; 0, va por debajo de un puente
+C 0x8685 el dibujo del sprite 24
+C 0x868C la primera columna del mapa que se ve
+C 0x8690 la primera fila del mapa que se ve
+C 0x8694 el coche: su columna en el mapa
+C 0x869F el coche: su fila en el mapa
+C 0x86AA el dibujo del sprite 24
+L 0x86B7 pinta_el_punto_del_coche en el plano, a la mitad de tamano
+C 0x86B7 el coche: su columna en el mapa
+C 0x86BA dos caracteres por punto
+C 0x86BE el dibujo del sprite 26
+C 0x86C5 el coche: su fila en el mapa
+C 0x86CC el dibujo del sprite 26
+L 0x86D3 pinta_la_ventana 24 filas de 24 caracteres, directas del mapa
+C 0x86D6 96 caracteres por fila
+C 0x86DC la primera fila del mapa que se ve
+L 0x86E1 busca_la_fila
+C 0x86E4 la primera columna del mapa que se ve
+L 0x86F0 otra_fila_de_la_ventana
+C 0x86F0 24 caracteres
+C 0x86FC la fila siguiente del mapa
+C 0x8700 y la de la pantalla
+B 0x870A ===== POR DONDE SE PUEDE IR =====
+L 0x870A mira_alrededor de la columna B, fila C: arriba, abajo y a los lados, segun los caracteres del mapa
+C 0x870E 96 caracteres por fila
+L 0x8715 busca_la_fila_2
+C 0x8729 lo que hay una fila mas arriba
+C 0x872B y su vecino: el coche ocupa dos
+C 0x872C ¿la boca de un tunel, por arriba?
+C 0x8730 ¿la boca, por abajo?
+C 0x8734 ¿uno de los bordes que dejan pasar?
+C 0x8738 ¿uno de los bordes que dejan pasar?
+C 0x873C ¿uno de los bordes que dejan pasar?
+C 0x8740 ¿uno de los bordes que dejan pasar?
+C 0x8744 ¿uno de los bordes que dejan pasar?
+C 0x8748 ¿uno de los bordes que dejan pasar?
+C 0x874C ¿uno de los bordes que dejan pasar?
+C 0x8750 ¿uno de los bordes que dejan pasar?
+L 0x8754 cerrado_arriba
+C 0x8756 lo que hay arriba: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x875B mira_el_otro_arriba
+C 0x875C ¿uno de los bordes que dejan pasar?
+C 0x8760 ¿uno de los bordes que dejan pasar?
+C 0x8764 ¿uno de los bordes que dejan pasar?
+C 0x8768 ¿uno de los bordes que dejan pasar?
+C 0x876C ¿uno de los bordes que dejan pasar?
+C 0x8770 ¿uno de los bordes que dejan pasar?
+C 0x8774 ¿uno de los bordes que dejan pasar?
+C 0x8778 ¿uno de los bordes que dejan pasar?
+L 0x877F calle_arriba
+C 0x8781 lo que hay arriba: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x8786 tunel_arriba
+C 0x8788 lo que hay arriba: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x878D boca_arriba
+C 0x878F lo que hay arriba: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x8792 mira_abajo
+C 0x8796 dos filas mas abajo: el coche ocupa dos
+C 0x879D ¿la boca, por abajo?
+C 0x87A1 ¿la boca de un tunel, por arriba?
+C 0x87A5 ¿uno de los bordes que dejan pasar?
+C 0x87A9 ¿uno de los bordes que dejan pasar?
+C 0x87AD ¿uno de los bordes que dejan pasar?
+C 0x87B1 ¿uno de los bordes que dejan pasar?
+C 0x87B5 ¿uno de los bordes que dejan pasar?
+C 0x87B9 ¿uno de los bordes que dejan pasar?
+C 0x87BD ¿uno de los bordes que dejan pasar?
+L 0x87C1 cerrado_abajo
+C 0x87C3 lo que hay abajo: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x87C8 mira_el_otro_abajo
+C 0x87C9 ¿uno de los bordes que dejan pasar?
+C 0x87CD ¿uno de los bordes que dejan pasar?
+C 0x87D1 ¿uno de los bordes que dejan pasar?
+C 0x87D5 ¿uno de los bordes que dejan pasar?
+C 0x87D9 ¿uno de los bordes que dejan pasar?
+C 0x87DD ¿uno de los bordes que dejan pasar?
+C 0x87E1 ¿uno de los bordes que dejan pasar?
+L 0x87E8 calle_abajo
+C 0x87EA lo que hay abajo: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x87EF tunel_abajo
+C 0x87F1 lo que hay abajo: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x87F6 boca_abajo
+C 0x87F8 lo que hay abajo: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x87FB mira_a_la_izquierda
+C 0x8800 lo que hay a la izquierda
+C 0x8805 y debajo
+C 0x8806 ¿la boca, por la derecha?
+C 0x880A ¿la boca, por la izquierda?
+C 0x880E ¿uno de los bordes que dejan pasar?
+C 0x8812 ¿uno de los bordes que dejan pasar?
+C 0x8816 ¿uno de los bordes que dejan pasar?
+C 0x881A ¿uno de los bordes que dejan pasar?
+C 0x881E ¿uno de los bordes que dejan pasar?
+C 0x8822 ¿uno de los bordes que dejan pasar?
+C 0x8826 ¿uno de los bordes que dejan pasar?
+C 0x882A ¿calle sin nada?
+L 0x882E cerrado_a_la_izquierda
+C 0x8830 lo que hay a la izquierda: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x8835 mira_el_otro_a_la_izquierda
+C 0x8836 ¿uno de los bordes que dejan pasar?
+C 0x883A ¿uno de los bordes que dejan pasar?
+C 0x883E ¿uno de los bordes que dejan pasar?
+C 0x8842 ¿uno de los bordes que dejan pasar?
+C 0x8846 ¿uno de los bordes que dejan pasar?
+C 0x884A ¿uno de los bordes que dejan pasar?
+C 0x884E ¿uno de los bordes que dejan pasar?
+C 0x8852 ¿calle sin nada?
+L 0x8859 calle_a_la_izquierda
+C 0x885B lo que hay a la izquierda: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x8860 tunel_a_la_izquierda
+C 0x8862 lo que hay a la izquierda: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x8867 boca_a_la_izquierda
+C 0x8869 lo que hay a la izquierda: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x886C mira_a_la_derecha
+C 0x8870 lo que hay a la derecha
+C 0x8876 ¿la boca, por la izquierda?
+C 0x887A ¿la boca, por la derecha?
+C 0x887E ¿uno de los bordes que dejan pasar?
+C 0x8882 ¿uno de los bordes que dejan pasar?
+C 0x8886 ¿uno de los bordes que dejan pasar?
+C 0x888A ¿uno de los bordes que dejan pasar?
+C 0x888E ¿uno de los bordes que dejan pasar?
+L 0x8892 cerrado_a_la_derecha
+C 0x8894 lo que hay a la derecha: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x8899 mira_el_otro_a_la_derecha
+C 0x889A ¿uno de los bordes que dejan pasar?
+C 0x889E ¿uno de los bordes que dejan pasar?
+C 0x88A2 ¿uno de los bordes que dejan pasar?
+C 0x88A6 ¿uno de los bordes que dejan pasar?
+C 0x88AA ¿uno de los bordes que dejan pasar?
+L 0x88B1 calle_a_la_derecha
+C 0x88B3 lo que hay a la derecha: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x88B8 tunel_a_la_derecha
+C 0x88BA lo que hay a la derecha: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x88BF boca_a_la_derecha
+C 0x88C1 lo que hay a la derecha: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+L 0x88C4 ya_esta
+B 0x88C5 ===== LOS PERSEGUIDORES =====
+L 0x88C5 mueve_a_un_perseguidor A, cual
+C 0x88C5 ¿el primero?
+C 0x88CA ¿el segundo?
+C 0x88CF ¿el tercero?
+L 0x88D5 el_primero
+C 0x88D5 el primer perseguidor: columna, fila, direccion, color y lo que le queda de tunel
+L 0x88DB el_segundo
+C 0x88DB el segundo perseguidor: lo mismo
+L 0x88E1 el_tercero
+C 0x88E1 el tercer perseguidor: lo mismo
+L 0x88E5 mira_si_va_por_debajo
+C 0x88E5 el perseguidor: lo que le queda de tunel
+C 0x88EA Si puede, sigue; en los cruces, va hacia el coche
+C 0x88ED el perseguidor: lo que le queda de tunel
+C 0x88F2 otra vez a la vista
+C 0x88F4 el perseguidor: su color: 0, va por debajo
+L 0x88F7 sigue_recto
+C 0x88F7 el perseguidor: hacia donde va
+C 0x8906 el perseguidor: su columna
+L 0x890A baja
+C 0x890A el perseguidor: su fila
+L 0x890E a_la_derecha
+C 0x890E el perseguidor: su columna
+L 0x8912 sube
+C 0x8912 el perseguidor: su fila
+L 0x8916 elige_por_donde Si puede, sigue; en los cruces, va hacia el coche
+C 0x8916 el perseguidor: hacia donde va
+C 0x892A lo que hay a la derecha: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x892D lo que hay a la izquierda: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x8930 ¿no se pasa?
+C 0x8932 En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x8935 ¿la otra boca?
+C 0x8937 En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x893A lo que hay arriba: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x893D ¿calle?
+C 0x893F En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x8942 ¿un tunel?
+C 0x8944 En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x8947 lo que hay abajo: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x894A ¿calle?
+C 0x894C En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x894F ¿un tunel?
+C 0x8951 En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x8954 lo que hay a la izquierda: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x8957 ¿calle?
+L 0x895B se_mete_en_un_tunel_por_la_izquierda
+C 0x895D el perseguidor: su color: 0, va por debajo
+C 0x8962 el perseguidor: lo que le queda de tunel
+L 0x8965 sigue_a_la_izquierda
+C 0x8965 el perseguidor: su columna
+L 0x8969 iba_hacia_abajo
+C 0x896B lo que hay arriba: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x896E lo que hay abajo: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x8971 ¿no se pasa?
+C 0x8973 En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x8976 ¿la otra boca?
+C 0x8978 En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x897B lo que hay a la izquierda: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x897E ¿calle?
+C 0x8980 En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x8983 ¿un tunel?
+C 0x8985 En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x8988 lo que hay a la derecha: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x898B ¿calle?
+C 0x898D En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x8990 ¿un tunel?
+C 0x8992 En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x8995 lo que hay abajo: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x8998 ¿calle?
+L 0x899C se_mete_en_un_tunel_por_abajo
+C 0x899E el perseguidor: su color: 0, va por debajo
+C 0x89A3 el perseguidor: lo que le queda de tunel
+L 0x89A6 sigue_hacia_abajo
+C 0x89A6 el perseguidor: su fila
+L 0x89AA iba_a_la_derecha
+C 0x89AC lo que hay a la izquierda: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x89AF lo que hay a la derecha: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x89B2 ¿no se pasa?
+C 0x89B4 En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x89B7 ¿la otra boca?
+C 0x89B9 En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x89BC lo que hay arriba: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x89BF ¿calle?
+C 0x89C1 En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x89C4 ¿un tunel?
+C 0x89C6 En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x89C9 lo que hay abajo: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x89CC ¿calle?
+C 0x89CE En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x89D1 ¿un tunel?
+C 0x89D3 En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x89D6 lo que hay a la derecha: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x89D9 ¿calle?
+L 0x89DD se_mete_en_un_tunel_por_la_derecha
+C 0x89DF el perseguidor: su color: 0, va por debajo
+C 0x89E4 el perseguidor: lo que le queda de tunel
+L 0x89E7 sigue_a_la_derecha
+C 0x89E7 el perseguidor: su columna
+L 0x89EB iba_hacia_arriba
+C 0x89ED lo que hay abajo: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x89F0 lo que hay arriba: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x89F3 ¿no se pasa?
+C 0x89F5 En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x89F8 ¿la otra boca?
+C 0x89FA En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x89FD lo que hay a la derecha: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x8A00 ¿calle?
+C 0x8A02 En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x8A05 ¿un tunel?
+C 0x8A07 En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x8A0A lo que hay a la izquierda: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x8A0D ¿calle?
+C 0x8A0F En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x8A12 ¿un tunel?
+C 0x8A14 En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x8A17 lo que hay arriba: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x8A1A ¿calle?
+L 0x8A1F se_mete_en_un_tunel_por_arriba
+C 0x8A21 el perseguidor: su color: 0, va por debajo
+C 0x8A26 el perseguidor: lo que le queda de tunel
+L 0x8A29 sigue_hacia_arriba
+C 0x8A29 el perseguidor: su fila
+L 0x8A2D donde_esta_el_coche En que cuarto lo tiene, y a que lado esta mas lejos
+C 0x8A2D el coche: su columna en el mapa
+C 0x8A31 el coche: su fila en el mapa
+C 0x8A35 el perseguidor: su columna
+C 0x8A38 ¿esta mas a la izquierda que el coche?
+C 0x8A3C el perseguidor: su fila
+C 0x8A3F ¿esta mas arriba?
+L 0x8A48 lo_tiene_a_la_derecha
+C 0x8A48 el perseguidor: su fila
+L 0x8A54 abajo_a_la_izquierda
+L 0x8A59 abajo_a_la_derecha
+L 0x8A5B segun_el_cuarto
+C 0x8A6A el perseguidor: su columna
+C 0x8A6F el perseguidor: su fila
+C 0x8A73 ¿mas lejos de lado que de alto?
+C 0x8A79 si no hay paso, la siguiente: izquierda, abajo, derecha y arriba
+L 0x8A7C mas_lejos_a_la_izquierda
+C 0x8A7E si no hay paso, la siguiente: izquierda, abajo, derecha y arriba
+L 0x8A81 cuarto_3
+C 0x8A81 el perseguidor: su columna
+C 0x8A86 el perseguidor: su fila
+C 0x8A92 si no hay paso, la siguiente: izquierda, abajo, derecha y arriba
+L 0x8A95 mas_a_la_izquierda_3
+C 0x8A97 si no hay paso, la siguiente: izquierda, abajo, derecha y arriba
+L 0x8A9A cuarto_2
+C 0x8A9A el perseguidor: su columna
+C 0x8AA1 el perseguidor: su fila
+C 0x8AAD si no hay paso, la siguiente: izquierda, abajo, derecha y arriba
+L 0x8AB0 mas_a_la_derecha_2
+C 0x8AB2 si no hay paso, la siguiente: izquierda, abajo, derecha y arriba
+L 0x8AB5 cuarto_1
+C 0x8AB5 el perseguidor: su columna
+C 0x8ABC el perseguidor: su fila
+C 0x8AC6 si no hay paso, la siguiente: izquierda, abajo, derecha y arriba
+L 0x8AC9 mas_a_la_derecha_1
+L 0x8ACB prueba_esa_direccion si no hay paso, la siguiente: izquierda, abajo, derecha y arriba
+C 0x8ACB arriba
+C 0x8AD0 a la derecha
+C 0x8AD5 abajo
+L 0x8ADD prueba_la_izquierda
+C 0x8ADD lo que hay a la izquierda: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x8AE0 ¿no se pasa?
+C 0x8AE5 ¿la otra boca?
+C 0x8AEA ¿un tunel?
+L 0x8AF4 tunel_por_la_izquierda
+C 0x8AF6 el perseguidor: hacia donde va
+L 0x8AFC prueba_abajo
+C 0x8AFC lo que hay abajo: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x8AFF ¿no se pasa?
+C 0x8B04 ¿la otra boca?
+C 0x8B09 ¿un tunel?
+L 0x8B13 tunel_por_abajo
+C 0x8B15 el perseguidor: hacia donde va
+L 0x8B1B prueba_la_derecha
+C 0x8B1B lo que hay a la derecha: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x8B1E ¿no se pasa?
+C 0x8B23 ¿la otra boca?
+C 0x8B28 ¿un tunel?
+L 0x8B32 tunel_por_la_derecha
+C 0x8B34 el perseguidor: hacia donde va
+L 0x8B3A prueba_arriba
+C 0x8B3A lo que hay arriba: 0, calle; 1, un tunel; 2, la boca por el otro lado; FFh, no se pasa
+C 0x8B3D ¿no se pasa?
+C 0x8B42 ¿la otra boca?
+C 0x8B47 ¿un tunel?
+L 0x8B51 tunel_por_arriba
+C 0x8B53 el perseguidor: hacia donde va
+L 0x8B59 da_el_paso
+C 0x8B59 el perseguidor: hacia donde va
+C 0x8B68 el perseguidor: su columna
+L 0x8B6C paso_abajo
+C 0x8B6C el perseguidor: su fila
+L 0x8B70 paso_a_la_derecha
+C 0x8B70 el perseguidor: su columna
+L 0x8B74 paso_arriba
+C 0x8B74 el perseguidor: su fila
+L 0x8B78 pinta_a_un_perseguidor si cae dentro de la ventana
+C 0x8B80 el tercer perseguidor: lo mismo
+C 0x8B84 el dibujo del sprite 25
+L 0x8B8B pinta_el_segundo
+C 0x8B8B el segundo perseguidor: lo mismo
+C 0x8B8F el dibujo del sprite 25
+L 0x8B96 pinta_el_primero
+C 0x8B96 el primer perseguidor: columna, fila, direccion, color y lo que le queda de tunel
+C 0x8B9A el dibujo del sprite 24
+L 0x8B9F esta_a_la_vista
+C 0x8B9F el perseguidor: su columna
+C 0x8BA3 el perseguidor: su fila
+C 0x8BA7 la primera columna del mapa que se ve
+C 0x8BAE la primera fila del mapa que se ve
+C 0x8BB5 la primera columna del mapa que se ve
+C 0x8BB8 22 columnas mas alla
+C 0x8BBE la primera fila del mapa que se ve
+C 0x8BC7 la primera columna del mapa que se ve
+C 0x8BCB la primera fila del mapa que se ve
+C 0x8BCF el perseguidor: su columna
+C 0x8BDD el perseguidor: su fila
+C 0x8BEB el perseguidor: hacia donde va
+C 0x8BF8 el perseguidor: su color: 0, va por debajo
+L 0x8C00 no_se_ve
+C 0x8C00 fuera de la pantalla
+B 0x8C06 ===== LAS BOLSAS, LAS CALAVERAS Y LAS BANDERAS =====
+L 0x8C06 mira_las_bolsas Las pinta si se ven; si el coche toca una, mil puntos; si es una calavera, se estrella
+C 0x8C06 las bolsas y las calaveras: doce, de cuatro bytes: si esta, columna, fila y clase
+L 0x8C0C mira_otra_bolsa
+C 0x8C0D la bolsa: FFh, sigue ahi
+C 0x8C10 ¿ya cogida?
+C 0x8C15 la primera columna del mapa que se ve
+C 0x8C19 la bolsa: su columna
+C 0x8C20 la primera fila del mapa que se ve
+C 0x8C24 la bolsa: su fila
+C 0x8C2B la primera columna del mapa que se ve
+C 0x8C2E 23 columnas mas alla
+C 0x8C31 la bolsa: su columna
+C 0x8C38 la primera fila del mapa que se ve
+C 0x8C3E la bolsa: su fila
+C 0x8C45 la bolsa: su columna
+C 0x8C49 la bolsa: su fila
+C 0x8C4D el coche: su columna en el mapa
+C 0x8C50 ¿esta el coche justo ahi?
+C 0x8C51 Cuatro caracteres
+C 0x8C54 el coche: su fila en el mapa
+C 0x8C58 Cuatro caracteres
+C 0x8C5D la bolsa: FFh, sigue ahi
+C 0x8C60 la bolsa: su clase: 0 y 1, bolsas; 2, calavera
+L 0x8C71 coge_una_bolsa
+C 0x8C71 los puntos
+C 0x8C74 cien, que con el cero de la derecha son mil
+C 0x8C78 los puntos
+C 0x8C7B ruido de bolsa
+C 0x8C7E la pila de la voz B de la musica
+C 0x8C84 la pila de la voz B de la musica
+C 0x8C87 A, que voces; HL, DE y BC, donde estan sus datos
+L 0x8C8D pinta_la_bolsa Cuatro caracteres
+C 0x8C8D la primera columna del mapa que se ve
+C 0x8C91 la bolsa: su columna
+C 0x8C96 la primera fila del mapa que se ve
+C 0x8C9A la bolsa: su fila
+C 0x8C9F el dibujo del sprite 0
+C 0x8CA2 32 bytes
+L 0x8CA9 busca_la_fila_de_la_bolsa
+C 0x8CAD la bolsa: su clase: 0 y 1, bolsas; 2, calavera
+C 0x8CB4 el primer caracter de su clase
+C 0x8CBB el de debajo
+C 0x8CC6 la otra columna
+L 0x8CD1 siguiente_bolsa
+C 0x8CD1 el siguiente: cuatro bytes mas alla
+L 0x8CDC ronda_hecha Mas deprisa
+C 0x8CDD 48 vueltas menos de espera
+C 0x8CE0 la espera de cada vuelta
+C 0x8CEB la espera de cada vuelta
+L 0x8CEE pasa_de_ronda
+C 0x8CF1 el reparto de la ronda, de 0 a 4
+C 0x8CF4 ¿el ultimo reparto?
+L 0x8CFB siguiente_reparto
+C 0x8CFC el reparto de la ronda, de 0 a 4
+C 0x8CFF la ronda
+C 0x8D03 la ronda
+L 0x8D06 cuenta_la_gasolina Lo que quede, a los puntos
+C 0x8D06 la gasolina
+C 0x8D0F la gasolina
+C 0x8D12 ruido de repostar
+C 0x8D15 la pila de la voz B de la musica
+C 0x8D19 la pila de la voz B de la musica
+C 0x8D1E A, que voces; HL, DE y BC, donde estan sus datos
+C 0x8D21 El record, los puntos y la aguja de la gasolina
+C 0x8D24 los puntos
+C 0x8D27 por cada una, diez puntos
+C 0x8D28 los puntos
+L 0x8D2D espera_al_contar
+C 0x8D2F El record, los puntos y la aguja de la gasolina
+C 0x8D32 Lo que quede, a los puntos
+L 0x8D35 a_la_otra_ronda
+L 0x8D38 mira_si_choca Si un perseguidor esta en su sitio y los dos van por arriba, o los dos por el tunel; o si no queda gasolina
+C 0x8D38 el coche: su columna en el mapa
+C 0x8D3C el coche: su fila en el mapa
+C 0x8D40 el primer perseguidor: columna, fila, direccion, color y lo que le queda de tunel
+C 0x8D47 el primer perseguidor: columna, fila, direccion, color y lo que le queda de tunel
+C 0x8D4E el primer perseguidor: columna, fila, direccion, color y lo que le queda de tunel
+C 0x8D51 ¿va por debajo?
+C 0x8D56 el color del coche: 6, rojo; 0, va por debajo de un puente
+C 0x8D59 ¿va por debajo?
+L 0x8D61 el_primero_se_ve
+C 0x8D61 el color del coche: 6, rojo; 0, va por debajo de un puente
+C 0x8D64 ¿va por debajo?
+L 0x8D6C mira_al_segundo
+C 0x8D6C el segundo perseguidor: lo mismo
+C 0x8D73 el segundo perseguidor: lo mismo
+C 0x8D7A el segundo perseguidor: lo mismo
+C 0x8D7D ¿va por debajo?
+C 0x8D82 el color del coche: 6, rojo; 0, va por debajo de un puente
+C 0x8D85 ¿va por debajo?
+L 0x8D8D el_segundo_se_ve
+C 0x8D8D el color del coche: 6, rojo; 0, va por debajo de un puente
+C 0x8D90 ¿va por debajo?
+L 0x8D98 mira_al_tercero
+C 0x8D98 el tercer perseguidor: lo mismo
+C 0x8D9F el tercer perseguidor: lo mismo
+C 0x8DA6 el tercer perseguidor: lo mismo
+C 0x8DA9 ¿va por debajo?
+C 0x8DAE el color del coche: 6, rojo; 0, va por debajo de un puente
+C 0x8DB1 ¿va por debajo?
+L 0x8DB9 el_tercero_se_ve
+C 0x8DB9 el color del coche: 6, rojo; 0, va por debajo de un puente
+C 0x8DBC ¿va por debajo?
+L 0x8DC4 mira_la_gasolina
+C 0x8DC4 la gasolina
+C 0x8DCA compara HL con DE
+L 0x8DD1 se_estrella
+C 0x8DD5 ruido de choque
+C 0x8DD8 la pila de la voz B de la musica
+C 0x8DDC la pila de la voz B de la musica
+C 0x8DE1 A, que voces; HL, DE y BC, donde estan sus datos
+C 0x8DE4 la primera columna del mapa que se ve
+C 0x8DE8 la primera fila del mapa que se ve
+C 0x8DEC el coche: su columna en el mapa
+C 0x8DF0 el choque es mayor que el coche: empieza un caracter antes
+C 0x8DF3 el coche: su fila en el mapa
+C 0x8DFA el dibujo del sprite 0
+C 0x8DFD 32 bytes
+L 0x8E04 busca_la_fila_del_choque
+C 0x8E08 caracteres del choque
+L 0x8E0D otra_fila_del_choque
+L 0x8E10 otro_caracter_del_choque
+C 0x8E19 lo que falta de renglon
+C 0x8E21 los coches que quedan
+C 0x8E25 los coches que quedan
+L 0x8E30 espera_tras_el_choque
+C 0x8E35 Los cuatro coches, en su sitio, y el deposito lleno
+L 0x8E48 se_acabo
+C 0x8E48 "GAME OVER"
+L 0x8E60 espera_al_final
+L 0x8E63 otra_espera_al_final
+L 0x8E66 espera_dentro_2
+L 0x8E6C espera_el_boton_2
+L 0x8E80 borra_las_banderitas
+C 0x8E80 el dibujo del sprite 22
+L 0x8E85 borra_otra_banderita
+C 0x8E8D el dibujo del sprite 23
+L 0x8E92 borra_otro_palo
+L 0x8E9D mira_la_bandera Solo hay una cada vez; el punto blanco del plano dice donde
+C 0x8E9D las bolsas y las calaveras: doce, de cuatro bytes: si esta, columna, fila y clase
+C 0x8EA0 detras de las doce bolsas
+C 0x8EA4 las bolsas y las calaveras: doce, de cuatro bytes: si esta, columna, fila y clase
+C 0x8EA6 dos bytes por bandera
+C 0x8EB2 a la mitad de tamano
+C 0x8EB6 el dibujo del sprite 26
+C 0x8EC1 el dibujo del sprite 26
+C 0x8EC7 la primera columna del mapa que se ve
+C 0x8ECB la primera fila del mapa que se ve
+C 0x8EE4 la primera columna del mapa que se ve
+C 0x8EE8 la primera fila del mapa que se ve
+C 0x8EF4 el dibujo del sprite 0
+C 0x8EF7 32 bytes
+L 0x8EFE busca_la_fila_de_la_bandera
+C 0x8F02 los cuatro caracteres de la bandera
+C 0x8F07 un renglon de la pantalla
+C 0x8F0B el de debajo
+C 0x8F10 arriba, a la derecha
+C 0x8F1F el coche: su columna en el mapa
+C 0x8F24 el coche: su fila en el mapa
+C 0x8F29 ruido de bolsa
+C 0x8F2C la pila de la voz B de la musica
+C 0x8F30 la pila de la voz B de la musica
+C 0x8F35 A, que voces; HL, DE y BC, donde estan sus datos
+C 0x8F38 las bolsas y las calaveras: doce, de cuatro bytes: si esta, columna, fila y clase
+C 0x8F3F las bolsas y las calaveras: doce, de cuatro bytes: si esta, columna, fila y clase
+C 0x8F40 la siguiente bandera
+C 0x8F41 ¿las cinco?
+L 0x8F47 cinco_banderas
+C 0x8F47 Mas deprisa
+B 0x8F4A ===== LOS NUMEROS =====
+L 0x8F4A escribe_el_panel El record, los puntos y la aguja de la gasolina
+C 0x8F4A el record
+C 0x8F4D el record
+C 0x8F50 el numero que se escribe
+C 0x8F53 el dibujo del sprite 2
+C 0x8F56 donde se escribe el numero
+C 0x8F5C los puntos
+C 0x8F5F los puntos
+C 0x8F62 el numero que se escribe
+C 0x8F65 el dibujo del sprite 5
+C 0x8F68 donde se escribe el numero
+C 0x8F6E el dibujo del sprite 8
+L 0x8F73 borra_la_aguja
+C 0x8F73 la aguja, vacia
+C 0x8F7B la gasolina
+C 0x8F81 entre 32, para los caracteres enteros
+C 0x8FA9 el dibujo del sprite 8
+L 0x8FB0 pinta_un_trozo_de_aguja
+C 0x8FB0 un trozo lleno
+L 0x8FB8 pinta_la_punta
+C 0x8FB9 la punta, en octavos
+L 0x8FBF escribe_un_numero
+C 0x8FC1 las cinco cifras del numero que se escribe
+C 0x8FC4 el numero que se escribe
+L 0x8FCD saca_las_cinco_cifras
+C 0x8FCD 10.000
+C 0x8FD3 1.000
+L 0x8FEC una_cifra
+L 0x8FEE resta_otra_vez
+C 0x8FEF ¿cabe otra vez?
+C 0x8FF4 se ha pasado: devuelve una
+L 0x8FF9 pinta_las_cinco_cifras
+C 0x8FF9 las cinco cifras del numero que se escribe
+C 0x8FFC donde se escribe el numero
+L 0x9001 pinta_otra_cifra
+C 0x9002 el caracter "0"
+C 0x900D la cifra siguiente
+B 0x9013 ===== EL SONIDO =====
+L 0x9013 toca_tres_voces HL, DE y BC, las tres partituras
+C 0x9013 la pila de la voz A de la musica
+C 0x9016 la pila de la voz B de la musica
+C 0x901A la pila de la voz C de la musica
+C 0x901E la pila de la voz A de la musica
+C 0x9021 la pila de la voz B de la musica
+C 0x9024 la pila de la voz C de la musica
+C 0x9029 A, que voces; HL, DE y BC, donde estan sus datos
+L 0x902D calla_las_tres_voces
+C 0x902D la pila de la voz A de la musica
+C 0x9030 la pila de la voz B de la musica
+C 0x9033 la pila de la voz C de la musica
+C 0x9038 las que diga A
+L 0x903C prepara_el_sonido Engancha la interrupcion y calla el PSG
+C 0x9042 que voces suenan, un bit cada una
+C 0x904A los dos bits de los puertos no se tocan
+C 0x904F que voces suenan, y cual lleva ruido
+C 0x9056 volumen de la voz A
+C 0x9063 el gancho de la interrupcion
+C 0x9069 un JP
+L 0x9071 empieza_a_tocar A, que voces; HL, DE y BC, donde estan sus datos
+C 0x9078 que voces suenan, un bit cada una
+C 0x9080 que voces suenan, un bit cada una
+L 0x908E pone_el_mezclador
+C 0x9096 que voces suenan, y cual lleva ruido
+C 0x909D donde estan los datos de la voz A
+L 0x90A1 otra_voz
+C 0x90A4 Su partitura esta mas adelante, en la memoria
+C 0x90AE que voces suenan, un bit cada una
+L 0x90B3 con_ruido
+L 0x90B7 empieza_una_voz Su partitura esta mas adelante, en la memoria
+C 0x90C6 dos registros por voz
+C 0x90D2 el volumen
+L 0x90D9 apunta_sus_datos
+C 0x90E0 la voz: su pila, parte baja
+C 0x90E3 la voz: su pila, parte alta
+C 0x90E6 que empiece ya
+C 0x90EA la voz: los semitonos que sube
+C 0x90EE la voz: lo que dura una nota
+C 0x90F2 la voz: la forma de la envolvente
+C 0x90FA la voz: el ritmo
+L 0x90FF calla_unas_voces las que diga A
+C 0x9104 que voces suenan, un bit cada una
+C 0x9107 que voces suenan, un bit cada una
+C 0x9108 que voces suenan, un bit cada una
+L 0x9125 calla_el_ruido
+C 0x9125 el mezclador
+C 0x912A los tres ruidos, cerrados
+C 0x912D que voces suenan, y cual lleva ruido
+L 0x9134 para_un_rato_sin_usar
+C 0x913D que voces suenan, un bit cada una
+C 0x9143 que voces suenan, un bit cada una
+C 0x9148 donde estan los datos de la voz A
+L 0x914C para_un_rato_sin_usar_p1
+C 0x9159 que voces suenan, un bit cada una
+L 0x915E guarda_el_PSG_sin_usar
+C 0x916B la voz: su pila, parte baja
+C 0x916E la voz: su pila, parte alta
+C 0x9172 forma de la envolvente
+L 0x9196 guarda_el_PSG_sin_usar_p1
+C 0x91A3 que voces suenan, y cual lleva ruido
+L 0x91C3 guarda_el_PSG_sin_usar_p2
+C 0x91C4 la voz: su pila, parte baja
+C 0x91C7 la voz: su pila, parte alta
+L 0x91CB guarda_el_PSG_sin_usar_p3
+L 0x91D1 guarda_el_PSG_sin_usar_p4
+L 0x91D5 recupera_el_PSG_sin_usar
+C 0x91DB que voces suenan, un bit cada una
+C 0x91E1 que voces suenan, un bit cada una
+C 0x91E7 donde estan los datos de la voz A
+C 0x91F3 donde estan los datos de la voz B
+C 0x91FF donde estan los datos de la voz C
+C 0x920B donde estan los datos del ruido
+L 0x9211 recupera_una_voz_sin_usar
+C 0x9211 la voz: su pila, parte baja
+C 0x9214 la voz: su pila, parte alta
+C 0x9235 que voces suenan, y cual lleva ruido
+C 0x925B la voz: su pila, parte baja
+C 0x925E la voz: su pila, parte alta
+L 0x9262 que_voces_suenan_sin_usar
+C 0x9262 que voces suenan, un bit cada una
+L 0x9266 cada_interrupcion Avanza las voces que suenen
+C 0x926D donde estan los datos de la voz A
+C 0x9279 donde estan los datos de la voz B
+C 0x9285 donde estan los datos de la voz C
+C 0x9291 donde estan los datos del ruido
+L 0x929B avanza_una_voz
+C 0x929B que voces suenan, un bit cada una
+C 0x92A0 la voz: lo que le queda a la nota
+C 0x92A4 la voz: lo que le queda a la nota
+L 0x92A7 lee_la_partitura
+C 0x92A7 la voz: por donde va, parte baja
+C 0x92AA la voz: por donde va, parte alta
+C 0x92B3 una nota
+C 0x92B8 una nota y lo que dura
+C 0x92BD el volumen
+C 0x92C2 la envolvente
+C 0x92C7 E0h
+C 0x92CC E1h
+C 0x92CF E2h
+C 0x92D4 E3h
+C 0x92D7 E4h
+C 0x92DC E5h
+C 0x92DF E6h
+C 0x92E4 E7h
+C 0x92E7 E8h
+C 0x92EC E9h
+C 0x92EF EAh
+C 0x92F4 EBh: apila cuantas veces, y donde
+C 0x92F7 ECh
+C 0x92FC EDh
+C 0x92FF EEh
+L 0x930A siguiente_byte
+L 0x930C guarda_por_donde_va
+C 0x930F la voz: por donde va, parte baja
+C 0x9312 la voz: por donde va, parte alta
+L 0x9318 acaba_la_voz
+L 0x9323 apaga_su_bit
+C 0x9324 que voces suenan, un bit cada una
+C 0x9327 que voces suenan, un bit cada una
+C 0x9328 que voces suenan, un bit cada una
+L 0x932A quita_el_ruido
+C 0x9332 que voces suenan, y cual lleva ruido
+L 0x933A toca_una_nota
+C 0x933A la voz: los semitonos que sube
+C 0x933D HL, el periodo: la nota entre doce, y tantas octavas mas arriba
+L 0x934A cuanto_dura
+C 0x934A la voz: lo que dura una nota
+L 0x934D calcula_cuanto_dura
+C 0x934D la voz: el ritmo
+L 0x9351 suma_otra_vez
+L 0x9357 pone_la_duracion
+C 0x9357 la voz: lo que le queda a la nota
+C 0x935A la voz: la forma de la envolvente
+C 0x935D forma de la envolvente
+C 0x9367 la voz: por donde va, parte baja
+C 0x936A la voz: por donde va, parte alta
+L 0x936E nota_con_su_duracion
+C 0x9370 la voz: los semitonos que sube
+C 0x9373 HL, el periodo: la nota entre doce, y tantas octavas mas arriba
+L 0x9380 lee_la_duracion
+L 0x9388 un_silencio E0h
+L 0x939B silencio_con_su_duracion E1h
+L 0x93AE pone_el_volumen
+L 0x93B8 pone_lo_que_duran E2h
+C 0x93BD la voz: lo que dura una nota
+L 0x93C3 pone_los_semitonos E3h
+C 0x93C8 la voz: los semitonos que sube
+L 0x93CE pone_la_envolvente E4h
+L 0x93E4 pone_la_forma
+C 0x93E6 la voz: la forma de la envolvente
+C 0x93EA forma de la envolvente
+L 0x93F8 tono_a_mano E5h
+L 0x940D tono_a_mano_y_duracion E6h
+L 0x9422 pone_el_ruido E7h
+C 0x9427 periodo del ruido
+L 0x942F enciende_el_ruido E8h
+C 0x9434 un cero en su bit abre el ruido
+L 0x9438 mezcla
+L 0x943F escribe_el_mezclador
+C 0x9440 que voces suenan, y cual lleva ruido
+L 0x9448 ruido_en_las_tres
+L 0x944C apaga_el_ruido E9h
+C 0x9451 un uno en su bit lo cierra
+L 0x9454 mezcla_2
+L 0x945E fuera_el_ruido
+L 0x9462 pone_el_ritmo EAh
+C 0x9467 la voz: el ritmo
+L 0x946D empieza_una_repeticion EBh: apila cuantas veces, y donde
+C 0x9470 cuantas veces; cero, sin fin
+L 0x9478 apila
+C 0x9478 la voz: su pila, parte baja
+C 0x947B la voz: su pila, parte alta
+C 0x9489 la voz: su pila, parte baja
+C 0x948C la voz: su pila, parte alta
+L 0x9493 acaba_una_repeticion ECh
+C 0x9493 la voz: su pila, parte baja
+C 0x9496 la voz: su pila, parte alta
+L 0x94A4 vuelve_al_principio
+C 0x94A6 donde empezaba
+L 0x94B0 saca_de_la_pila
+C 0x94B3 la voz: su pila, parte baja
+C 0x94B6 la voz: su pila, parte alta
+L 0x94BC llama_a_un_trozo EDh
+C 0x94BD la voz: su pila, parte baja
+C 0x94C0 la voz: su pila, parte alta
+C 0x94CD la voz: su pila, parte baja
+C 0x94D0 la voz: su pila, parte alta
+L 0x94E0 vuelve_del_trozo EEh
+C 0x94E1 la voz: su pila, parte baja
+C 0x94E4 la voz: su pila, parte alta
+C 0x94EB la voz: su pila, parte baja
+C 0x94EE la voz: su pila, parte alta
+L 0x94F8 no_hace_nada
+L 0x94FB tono_de_la_nota HL, el periodo: la nota entre doce, y tantas octavas mas arriba
+L 0x94FF quita_una_octava
+L 0x9507 busca_la_nota
+C 0x9507 la tabla de las doce notas
+C 0x950A dos bytes por nota
+L 0x9519 sube_una_octava
+C 0x951C el periodo, a la mitad
+L 0x9525 redondea
+L 0x952A tono_sabido
+L 0x952C abre_una_voz_sin_usar
+C 0x9534 que voces suenan, y cual lleva ruido
+L 0x9539 cierra_una_voz_sin_usar
+C 0x9545 que voces suenan, y cual lleva ruido
